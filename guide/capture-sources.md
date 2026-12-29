@@ -61,6 +61,9 @@ your build. Everywhere Scry would otherwise show a live Storybook, a native stor
 captured image instead, along with the device it was captured on (for example, "iPhone 16 · 3×").
 Nothing ever offers to open a native story "in Storybook".
 
+The [story page](/guide/story-page#react-native-stories) is the exception: there an iOS story from a React Native project runs, when
+the build was sent with its app.
+
 ## Several sources, one project
 
 One project can hold several sources — a web build alongside an iOS build and an Android build of
