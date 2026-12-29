@@ -130,7 +130,29 @@ Open your project in the Scry dashboard. On the **Builds** tab the new build car
   <figcaption>Step 5 — the build in the dashboard, with its source chip, device line and Capture tab.</figcaption>
 </figure>
 
-Native stories show their captured image instead of a live Storybook where Scry embeds one, as described in [Capture sources](/guide/capture-sources#live-embed-vs-captured-image).
+Native stories show their captured image where Scry embeds a web Storybook, as described in [Capture sources](/guide/capture-sources#live-embed-vs-captured-image).
+
+## Run your stories on the story page
+
+Scry can run your iOS stories on their [story pages](/guide/story-page#react-native-stories). For that it needs your app, so you send it with the capture:
+
+```bash
+npx @scrymore/scry-deployer upload ./capture --project <project id> --include-app --project-dir .
+```
+
+::: warning This sends your app's code to Scry
+Your compiled JavaScript goes to Scry with its images and fonts. Values in `.env` that start with `EXPO_PUBLIC_` are part of that JavaScript. Members of the project can download it. Scry does not get the app unless you ask for it with `--include-app` or `upload-app`.
+:::
+
+- It needs an Expo project with its dependencies installed, and `@scrymore/scry-deployer` 0.15.0 or newer.
+- Start the on-device Storybook with `enableWebsockets: true`, so the story page can choose the story.
+- The limits are 60 MB packed, 150 MB unpacked and 5,000 files.
+
+To add the app to a build you already have, use `upload-app`:
+
+```bash
+npx @scrymore/scry-deployer upload-app . --project <project id> --version <version> --build <build number>
+```
 
 ## Use it
 

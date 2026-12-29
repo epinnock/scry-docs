@@ -17,6 +17,7 @@ The address looks like `/projects/<project id>/stories/<story key>`. The story k
 
 - **Header.** The story's title, a **Screens** link back to the list, and **Open live** when the story has a Storybook link. Under it you see the source (for example Storybook, or React Native · iOS) and the build it comes from: build number, capture date, branch and commit.
 - **Screenshot.** The latest capture of the story, and **This story across recent builds**: up to six builds side by side, so you can see when it last changed.
+- **Run live.** Shown when the story can run on the page. See [Run a story on its page](#run-a-story-on-its-page).
 - **Tags.** Each tag is a chip, with a small note of where it came from: **from Storybook**, **from capture**, or **from file** for Adobe files. A story with none reads **No tags yet.**
 - **Fields.** Each field name with its value and **from capture**. Yes and No stand for true and false, and lists are joined with commas. A story with none reads **No fields were captured for this story.**
 - **About this story.** Facts about the capture. They depend on the source:
@@ -29,6 +30,33 @@ The address looks like `/projects/<project id>/stories/<story key>`. The story k
 
   A row appears only when Scry has a value for it.
 - **Links.** Only the links that exist are shown.
+
+## Run a story on its page
+
+A web Storybook story can run right on its page. Click **Run live** above the picture. The picture stays until the story has loaded, then the story takes its place and you can click and type in it.
+
+Nothing of the story loads before you click. When you go to another story, you see its picture first again.
+
+| Control | What it does |
+| --- | --- |
+| **Live** / **Screenshot** | Switches between the running story and the picture |
+| **Phone** / **Full width** | Sets how wide the story is |
+| **Restart** | Loads the story again from the start |
+
+You need to be signed in. Anyone who can open the story page can run the story. A story runs its own code and can call the internet, like any web page.
+
+If you see **Live story didn't load. Showing the screenshot.**, try again or use **Open live** to open the story in its own tab.
+
+### React Native stories
+
+An iOS story from a React Native project runs on a phone drawn on the page. It starts by itself, and you can choose the iPhone and **Light** or **Dark**.
+
+It works when all of these are true:
+
+- You are a member of the project. Visitors to a public project see the picture.
+- The build was sent with its app. See [Run your stories on the story page](/guide/react-native#run-your-stories-on-the-story-page).
+
+The app is always the one from the build in the picture. Android and SwiftUI stories show their picture.
 
 ## Links
 
