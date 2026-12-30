@@ -139,12 +139,27 @@ With a `project_id` you can also choose how far to look:
 | `get_capture` | One Snip capture by id, yours or one shared with you |
 | `list_captures` | Your recent Snip captures, or the ones shared with you, as text |
 | `delete_capture` | Delete one of your own Snip captures (permanent) |
+| `simulator_*` (18 tools) | Build and test an Expo / React Native app in the [browser simulator](#build-an-app-in-the-browser-simulator) |
 
 `search_by_image` takes base64 (up to 10MB, data-URI prefix optional) and accepts an optional text query alongside it for a hybrid match. Both searches return at most 50 results per page.
 
 The four capture tools read the screenshots you take with [Scry Snip](/guide/scry-sync/snip): ask "fix the screenshot I just took" and the assistant fetches your newest snip. They only return snips you took or that someone shared with you. `delete_capture` is the one Scry tool that deletes something, so an assistant should use it only when you ask. See [the tools reference](/services/mcp-server/tools#capture-tools).
 
 `generate_image` takes an optional `aspect_ratio` (`1:1` by default; also `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`) and `quality` (`fast` or `quality`). Image generation and search use [credits](/guide/credits); at zero credits `generate_image` and image search are refused with a link to the Credits page, and text search falls back to keyword search.
+
+## Build an app in the browser simulator
+
+The browser simulator runs an Expo / React Native app on an iPhone-style screen in your browser, with no Mac or phone needed. With the `simulator_*` tools an assistant can make a project, write its files, and then look at the screen, tap, type and scroll to check its own work. For example:
+
+> Make a tip calculator in the Scry simulator and check that it works.
+
+1. The assistant calls `simulator_start` and gives you a link.
+2. **Open the link and keep the tab open.** The app builds and runs in that tab, signed in as the same Scry account the assistant is connected with.
+3. The assistant waits for `simulator_status` to say `ready`, then edits files and uses the app. You see each change as it happens.
+
+With the tab closed the assistant can still read and write files, but it can't see or use the app. It works only on projects in workspaces you belong to, and it needs a role that can edit them. It writes files one at a time and can't read a folder from your computer by itself.
+
+If the assistant doesn't have these tools yet, reconnect the Scry connector or start a new session. Clients read the list of tools when they connect. All 18 tools are in [the tools reference](/services/mcp-server/tools#simulator-tools).
 
 ## One result per screen
 
