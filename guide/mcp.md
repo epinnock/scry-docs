@@ -157,7 +157,7 @@ The browser simulator runs an Expo / React Native app on an iPhone-style screen 
 2. **Open the link and keep the tab open.** The app builds and runs in that tab, signed in as the same Scry account the assistant is connected with.
 3. The assistant waits for `simulator_status` to say `ready`, then edits files and uses the app. You see each change as it happens.
 
-With the tab closed the assistant can still read and write files, but it can't see or use the app. It works on projects in your own workspaces only, and it needs a role that can edit them. It writes files one at a time and can't read a folder from your computer by itself.
+With the tab closed the assistant can still read and write files, but it can't see or use the app. It works only on projects in workspaces you belong to, and it needs a role that can edit them. It writes files one at a time and can't read a folder from your computer by itself.
 
 If the assistant doesn't have these tools yet, reconnect the Scry connector or start a new session. Clients read the list of tools when they connect. All 18 tools are in [the tools reference](/services/mcp-server/tools#simulator-tools).
 
