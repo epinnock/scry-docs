@@ -200,7 +200,7 @@ The tools are listed when a client connects. If they are missing from a session 
 | `READ_ONLY` | Your role in the workspace can't change its projects |
 | `CHOOSE_WORKSPACE` | You can create projects in several workspaces. Ask which one, then pass `workspace_id` |
 | `NO_WRITABLE_WORKSPACE` | There is no workspace where you can create projects |
-| `PROJECT_LIMIT` | The workspace has the most simulator projects it can have. Delete one or use another workspace |
+| `PROJECT_LIMIT` | The workspace already has 20 simulator projects, or you have already made 40 across all workspaces. Delete one you no longer need |
 | `INVALID_ARGUMENTS` | A parameter was not accepted, for example both `name` and `project_id` |
 | `RATE_LIMITED` | Too many requests. Wait as long as the message says |
 | `TIMEOUT`, `DASHBOARD_UNREACHABLE`, `SIMULATOR_UNREACHABLE` | No answer from Scry. After a failed edit or tap, check the state before you repeat it |
