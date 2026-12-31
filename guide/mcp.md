@@ -139,7 +139,7 @@ With a `project_id` you can also choose how far to look:
 | `get_capture` | One Snip capture by id, yours or one shared with you |
 | `list_captures` | Your recent Snip captures, or the ones shared with you, as text |
 | `delete_capture` | Delete one of your own Snip captures (permanent) |
-| `simulator_*` (18 tools) | Build and test an Expo / React Native app in the [browser simulator](#build-an-app-in-the-browser-simulator) |
+| `simulator_*` (20 tools, plus [two for GitHub projects](/guide/simulator-github)) | Build and test an Expo / React Native app in the [browser simulator](#build-an-app-in-the-browser-simulator) |
 
 `search_by_image` takes base64 (up to 10MB, data-URI prefix optional) and accepts an optional text query alongside it for a hybrid match. Both searches return at most 50 results per page.
 
@@ -157,9 +157,66 @@ The browser simulator runs an Expo / React Native app on an iPhone-style screen 
 2. **Open the link and keep the tab open.** The app builds and runs in that tab, signed in as the same Scry account the assistant is connected with.
 3. The assistant waits for `simulator_status` to say `ready`, then edits files and uses the app. You see each change as it happens.
 
-With the tab closed the assistant can still read and write files, but it can't see or use the app. It works only on projects in workspaces you belong to, and it needs a role that can edit them. It writes files one at a time and can't read a folder from your computer by itself.
+With the tab closed the assistant can still read and write files and add pictures, but it can't see or use the app. It works only on projects in workspaces you belong to, and it needs a role that can edit them. It writes files one at a time and can't read a folder from your computer by itself.
 
-If the assistant doesn't have these tools yet, reconnect the Scry connector or start a new session. Clients read the list of tools when they connect. All 18 tools are in [the tools reference](/services/mcp-server/tools#simulator-tools).
+If the assistant doesn't have these tools yet, reconnect the Scry connector or start a new session. Clients read the list of tools when they connect. All 20 tools are in [the tools reference](/services/mcp-server/tools#simulator-tools). Projects from GitHub have [two more](/guide/simulator-github).
+
+### Add pictures to your app
+
+An assistant can save a picture into your simulator project. It then shows in the app and on your phone, and it is part of your download. It can copy:
+
+- a picture it made with `generate_image`
+- a [Scry Snip](/guide/scry-sync/snip) capture of yours, or one shared with you
+- an old Scry picture link, even one that has stopped working
+
+For example:
+
+> Add a photo to the salmon recipe.
+
+The assistant saves the picture, then adds one line of code that uses it. Scry does not fetch pictures from other web addresses. You need edit rights on the project.
+
+::: warning Copying a snip shares it
+Once a private snip is in a project, everyone who can open the project can see it, and so can anyone you give the phone code, the download or a GitHub pull request.
+:::
+
+Limits:
+
+- PNG, JPEG and WebP. The file name you save to ends in `.png`, `.jpg` or `.webp`.
+- The picture you copy can be up to 20 MB and 50 million pixels.
+- The saved file can be up to 1.5 MB. Large pictures are made smaller: 1200 pixels on the longest side, or another size up to 2048 if the assistant asks. A large PNG photo may still be too big, so use `.jpg` or `.webp`.
+- Location and camera details are removed.
+- Each person can add 30 pictures a minute. The project's 200 MB limit still applies.
+
+Picture files can't be written as text.
+
+### Change the phone
+
+Ask your assistant to use another iPhone, or to switch between light and dark:
+
+> Change to the iPhone Duo and take a screenshot.
+
+The phone in your tab changes. There are 34 iPhones to choose from.
+
+- **Changing the model restarts the app.** What you typed or counted is lost. Switching light or dark does not restart it.
+- A note says "Your agent changed the phone to" and the phone's name, with a **Back to** button for the phone you had.
+- The phone stays the same in that tab when the page reloads. A new tab starts on iPhone 18 Pro.
+- Your tab must be open. If you have several, the newest one changes. It never changes a teammate's phone.
+- If a name could mean several phones, nothing changes and the assistant is told the choices.
+
+### When your agent stops listening to Studio chat
+
+Studio chat lets you pair an agent with Studio and write to it there. The agent hears a message only while it is listening. If it stops, Studio says **Not listening**.
+
+1. Press **Copy sentence**. It copies `Listen to Studio chat again for project <project id>`.
+2. Paste it to the same agent.
+
+You can write a message while you wait and press **Send when it listens**. Studio holds one message for each conversation and sends it when that agent listens again. Press **Cancel** to take it back.
+
+- The message stays in that browser tab only. Closing the tab loses it.
+- After 30 minutes it becomes a draft and is not sent by itself.
+- Disconnecting or signing out clears the message and your draft.
+- If the agent is paired again without you disconnecting, the message becomes a draft and is never sent by itself.
+- If the agent says it lost its private code, disconnect and pair again. Copy your message first.
 
 ## One result per screen
 
