@@ -145,7 +145,7 @@ With a `project_id` you can also choose how far to look:
 
 The four capture tools read the screenshots you take with [Scry Snip](/guide/scry-sync/snip): ask "fix the screenshot I just took" and the assistant fetches your newest snip. They only return snips you took or that someone shared with you. `delete_capture` is the one Scry tool that deletes something, so an assistant should use it only when you ask. See [the tools reference](/services/mcp-server/tools#capture-tools).
 
-`generate_image` takes an optional `aspect_ratio` (`1:1` by default; also `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`) and `quality` (`fast` or `quality`). Image generation and search use [credits](/guide/credits); at zero credits `generate_image` and image search are refused with a link to the Credits page, and text search falls back to keyword search.
+`generate_image` takes an optional `aspect_ratio` (`1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`; if left out, the model picks the shape) and `quality` (`fast` or `quality`). Image generation and search use [credits](/guide/credits); at zero credits `generate_image` and image search are refused with a link to the Credits page, and text search falls back to keyword search.
 
 ## Build an app in the browser simulator
 

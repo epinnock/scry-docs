@@ -66,8 +66,8 @@ Generates a reference image from a prompt, optionally guided by reference images
 | Parameter | Type | Notes |
 | --- | --- | --- |
 | `prompt` | string | Required. Description of the image |
-| `aspect_ratio` | enum | Optional, default `1:1`. One of `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9` |
-| `quality` | `fast` \| `quality` | Optional. `fast` (Gemini 3.1 Flash) or `quality` (Gemini 3 Pro) |
+| `aspect_ratio` | enum | Optional. If left out, the model picks the shape. One of `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9` |
+| `quality` | `fast` \| `quality` | Optional. `fast` (Nano Banana 3, the default) or `quality` (Nano Banana Pro) |
 | `reference_images` | string[] | Optional. Base64 images for img2img |
 | `reference_image` | string | Deprecated — use `reference_images` |
 
