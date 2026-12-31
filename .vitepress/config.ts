@@ -77,6 +77,7 @@ export default defineConfig({
             { text: 'Image Search in the Dashboard', link: '/guide/dashboard-search' },
             { text: 'Generate Images', link: '/guide/generate-images' },
             { text: 'Story Page', link: '/guide/story-page' },
+            { text: 'Open an App from GitHub', link: '/guide/simulator-github' },
             { text: 'Tags and Custom Fields', link: '/guide/tags-and-custom-fields' },
             { text: 'Members and Invites', link: '/guide/members-and-invites' },
             { text: 'Invite Emails', link: '/guide/invite-emails' },
