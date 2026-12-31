@@ -44,6 +44,17 @@ Scry makes a new branch whose name starts with `scry/` and opens a pull request 
 
 Scry does not delete branches. You can delete a `scry/` branch on GitHub when you no longer need it.
 
+## Let an agent send for you
+
+An agent connected through [Scry's MCP server](/guide/mcp) can do the same with two tools:
+
+| Tool | What it does |
+|---|---|
+| `simulator_github_changes` | Lists what would be sent, and the pull request if there is one |
+| `simulator_send_to_github` | Opens the pull request, or adds a commit to it while it is open |
+
+The agent is told to send only when you ask for it. Connecting GitHub, getting the latest work and choosing between two versions of a file stay with you in the studio. If you close the pull request, only you can start a new one.
+
 ## Get the latest work
 
 **Get latest** brings in what changed on GitHub since you opened the app. Your own edits are kept.
